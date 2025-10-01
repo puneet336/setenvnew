@@ -1,0 +1,22 @@
+module file 
+cat /config/modulefiles/tools/cadence/cerebrus/.shared0
+#%Module1.0
+set tool_version [file tail [module-info name]]
+set tool_path /tools/cadence/CEREBRUS/$tool_version
+setenv CDS_INST_DIR $tool_path
+#setenv XCELIUM_HOME $tool_path
+#setenv XLM_HOME $tool_path
+#setenv XLMHOME $tool_path
+#firefox from $tool_path/bin should appear first in PATH
+prepend-path PATH $tool_path/bin
+#append-path PATH $tool_path/bin
+#append-path PATH $tool_path/tools/bin
+#append-path PATH $tool_path/tools/systemc/gcc/bin
+prepend-path PATH $tool_path/lib/stylus/bin/
+prepend-path PATH $tool_path/lib/python/bin/
+
+source /tools/ampere/common/lib/utils/dtcl/setenv.tcl
+setLicEnv "Cadence" "Cadence-PROD"
+
+#uncommented as requested by user
+unsetenv TCLLIBPATH
